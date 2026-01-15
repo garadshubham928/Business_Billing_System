@@ -1,0 +1,463 @@
+/* src/components/BillHistory.css - Fully Responsive */
+
+.bill-history {
+    background: white;
+    padding: 1rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    margin: 0 auto;
+    max-width: 1400px;
+}
+
+/* Stats Cards Section */
+.stats-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 1.5rem;
+    border-radius: 10px;
+    color: white;
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+}
+
+.stat-card h4 {
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+    opacity: 0.9;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: bold;
+    margin: 0.5rem 0;
+    line-height: 1.2;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    opacity: 0.8;
+    margin-top: 0.25rem;
+}
+
+/* History Header Section */
+.history-header {
+    margin-bottom: 2rem;
+}
+
+.history-header h2 {
+    color: #333;
+    margin-bottom: 1.5rem;
+    font-size: 1.75rem;
+}
+
+.filters {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    align-items: flex-end;
+}
+
+.search-filter,
+.date-filter {
+    flex: 1;
+    min-width: 250px;
+}
+
+.search-filter label,
+.date-filter label {
+    display: block;
+    color: #555;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+}
+
+.search-filter input,
+.date-filter input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.search-filter input:focus,
+.date-filter input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.search-filter input::placeholder {
+    color: #999;
+}
+
+/* Bills List Table */
+.bills-list {
+    overflow-x: auto;
+    margin-top: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.bills-list table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    min-width: 700px;
+}
+
+.bills-list thead {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.bills-list th {
+    padding: 1rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.bills-list td {
+    padding: 1rem;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 0.95rem;
+    color: #333;
+}
+
+.bills-list tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.bills-list tbody tr:hover {
+    background: #f8f9ff;
+}
+
+.bills-list tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Action Buttons */
+.view-btn,
+.whatsapp-btn {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-right: 0.5rem;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.view-btn {
+    background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+    color: white;
+}
+
+.view-btn:hover {
+    background: linear-gradient(135deg, #2980b9 0%, #21618c 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.4);
+}
+
+.whatsapp-btn {
+    background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+    color: white;
+}
+
+.whatsapp-btn:hover {
+    background: linear-gradient(135deg, #128C7E 0%, #075E54 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+}
+
+/* No Bills Message */
+.no-bills {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: #999;
+    font-size: 1.1rem;
+    background: #f9f9f9;
+    border-radius: 8px;
+    margin-top: 1rem;
+}
+
+/* Tablet Devices (768px - 1024px) */
+@media screen and (max-width: 1024px) {
+    .bill-history {
+        padding: 1rem;
+    }
+
+    .stats-cards {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+    }
+
+    .stat-card {
+        padding: 1.25rem;
+    }
+
+    .stat-value {
+        font-size: 1.75rem;
+    }
+
+    .history-header h2 {
+        font-size: 1.5rem;
+    }
+
+    .filters {
+        gap: 1rem;
+    }
+
+    .bills-list th,
+    .bills-list td {
+        padding: 0.75rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* Mobile Devices (max-width: 767px) */
+@media screen and (max-width: 767px) {
+    .bill-history {
+        padding: 0.75rem;
+        border-radius: 0;
+    }
+
+    /* Stack stats cards vertically on mobile */
+    .stats-cards {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .stat-card {
+        padding: 1rem;
+    }
+
+    .stat-card h4 {
+        font-size: 0.8rem;
+    }
+
+    .stat-value {
+        font-size: 1.5rem;
+    }
+
+    .stat-label {
+        font-size: 0.8rem;
+    }
+
+    /* Header */
+    .history-header h2 {
+        font-size: 1.25rem;
+        margin-bottom: 1rem;
+    }
+
+    /* Stack filters vertically */
+    .filters {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .search-filter,
+    .date-filter {
+        min-width: 100%;
+    }
+
+    .search-filter input,
+    .date-filter input {
+        padding: 0.65rem 0.85rem;
+        font-size: 0.95rem;
+    }
+
+    /* Table responsiveness */
+    .bills-list {
+        margin-top: 1rem;
+    }
+
+    /* Make table scrollable on mobile */
+    .bills-list table {
+        min-width: 600px;
+    }
+
+    .bills-list th,
+    .bills-list td {
+        padding: 0.65rem 0.5rem;
+        font-size: 0.85rem;
+    }
+
+    .bills-list th {
+        font-size: 0.8rem;
+    }
+
+    /* Stack action buttons vertically on very small screens */
+    .bills-list td:last-child {
+        white-space: nowrap;
+    }
+
+    .view-btn,
+    .whatsapp-btn {
+        padding: 0.45rem 0.75rem;
+        font-size: 0.8rem;
+        margin-bottom: 0.25rem;
+    }
+
+    .no-bills {
+        padding: 2rem 1rem;
+        font-size: 1rem;
+    }
+}
+
+/* Extra Small Devices (max-width: 480px) */
+@media screen and (max-width: 480px) {
+    .bill-history {
+        padding: 0.5rem;
+    }
+
+    .stat-value {
+        font-size: 1.35rem;
+    }
+
+    .history-header h2 {
+        font-size: 1.1rem;
+    }
+
+    .search-filter label,
+    .date-filter label {
+        font-size: 0.9rem;
+    }
+
+    .search-filter input,
+    .date-filter input {
+        padding: 0.6rem 0.75rem;
+        font-size: 0.9rem;
+    }
+
+    /* Further optimize table for very small screens */
+    .bills-list table {
+        min-width: 550px;
+    }
+
+    .bills-list th,
+    .bills-list td {
+        padding: 0.5rem 0.4rem;
+        font-size: 0.8rem;
+    }
+
+    .view-btn,
+    .whatsapp-btn {
+        padding: 0.4rem 0.65rem;
+        font-size: 0.75rem;
+        margin-right: 0.25rem;
+        margin-bottom: 0.25rem;
+    }
+}
+
+/* Landscape Mobile Devices */
+@media screen and (max-height: 500px) and (orientation: landscape) {
+    .stats-cards {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.75rem;
+        margin-bottom: 1rem;
+    }
+
+    .stat-card {
+        padding: 0.75rem;
+    }
+
+    .stat-value {
+        font-size: 1.25rem;
+    }
+
+    .history-header h2 {
+        font-size: 1.1rem;
+        margin-bottom: 0.75rem;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .bill-history {
+        box-shadow: none;
+    }
+
+    .view-btn,
+    .whatsapp-btn {
+        display: none;
+    }
+
+    .filters {
+        display: none;
+    }
+
+    .stats-cards {
+        page-break-inside: avoid;
+    }
+
+    .bills-list table {
+        page-break-inside: auto;
+    }
+
+    .bills-list tr {
+        page-break-inside: avoid;
+        page-break-after: auto;
+    }
+}
+
+/* Accessibility - Focus States */
+.view-btn:focus,
+.whatsapp-btn:focus,
+.search-filter input:focus,
+.date-filter input:focus {
+    outline: 3px solid #667eea;
+    outline-offset: 2px;
+}
+
+/* Loading State (Optional) */
+.bills-list.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+/* Smooth Scrolling for Table */
+.bills-list {
+    scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar for Table */
+.bills-list::-webkit-scrollbar {
+    height: 8px;
+}
+
+.bills-list::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.bills-list::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 10px;
+}
+
+.bills-list::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}

@@ -1,0 +1,434 @@
+/* src/components/Dashboard.css - Final Comprehensive Version */
+
+:root {
+    /* Color Palette */
+    --primary-blue: #4a90e2;
+    /* Main Action/Header Color */
+    --primary-dark-blue: #357bd1;
+    --text-dark: #333333;
+    --text-light: #666666;
+    --background-light: #f4f7f9;
+    --card-background: #ffffff;
+    --border-color: #e0e6ed;
+    --danger-color: #d9534f;
+    --gradient-start: #5b86e5;
+    --gradient-end: #36d1dc;
+}
+
+/* --- Global Reset & Page Setup --- */
+body {
+    background-color: var(--background-light);
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text-dark);
+}
+
+.dashboard-container {
+    padding: 0;
+}
+
+/* --- App Header and Navigation --- */
+.app-header {
+    background-image: linear-gradient(90deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+    color: white;
+    padding: 15px 40px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.app-header h1 {
+    font-size: 1.5rem;
+    font-weight: 500;
+    margin: 0;
+    padding-right: 30px;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 10px;
+}
+
+.nav-button {
+    background: none;
+    border: 1px solid transparent;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    opacity: 0.85;
+}
+
+.nav-button:hover {
+    opacity: 1;
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.nav-button.active {
+    background-color: rgba(255, 255, 255, 0.25);
+    font-weight: bold;
+    opacity: 1;
+}
+
+/* --- Main Content Area --- */
+.dashboard-content {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 20px 40px;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.dashboard-header h2 {
+    font-size: 1.6rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.header-actions {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+/* --- Search Bar & Add Button --- */
+.search-filter input[type="text"] {
+    padding: 10px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    width: 250px;
+    font-size: 1em;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-filter input[type="text"]:focus {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.2);
+    outline: none;
+}
+
+.add-product-btn {
+    background-color: var(--primary-blue);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+.add-product-btn:hover {
+    background-color: var(--primary-dark-blue);
+}
+
+/* --- Products Table Card --- */
+.products-table {
+    background-color: var(--card-background);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    overflow-x: auto;
+    border: 1px solid var(--border-color);
+}
+
+.products-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.products-table th,
+.products-table td {
+    padding: 14px 20px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Table Header */
+.products-table thead th {
+    background-color: var(--background-light);
+    color: var(--text-light);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85em;
+    letter-spacing: 0.5px;
+}
+
+/* Table Body Rows */
+.products-table tbody tr:hover {
+    background-color: #fcfcfc;
+}
+
+/* Center-align specific columns for data clarity */
+.products-table td:nth-child(3),
+.products-table td:nth-child(4),
+.products-table td:nth-child(5) {
+    text-align: center;
+}
+
+.products-table td:nth-child(5) {
+    /* Tax percentage highlight */
+    color: var(--primary-dark-blue);
+    font-weight: 500;
+}
+
+/* --- Table Action Buttons --- */
+.edit-btn,
+.delete-btn {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9em;
+    font-weight: 500;
+    margin-right: 6px;
+    transition: background-color 0.2s;
+}
+
+.edit-btn {
+    background-color: var(--primary-blue);
+    color: white;
+}
+
+.edit-btn:hover {
+    background-color: var(--primary-dark-blue);
+}
+
+.delete-btn {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+.delete-btn:hover {
+    background-color: #c9302c;
+}
+
+.no-products {
+    text-align: center;
+    padding: 40px;
+    color: var(--text-light);
+    font-size: 1.2em;
+}
+
+/* --- Modal Styling --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal {
+    background-color: var(--card-background);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+    width: 90%;
+    max-width: 450px;
+}
+
+.modal h3 {
+    color: var(--primary-blue);
+    font-size: 1.4rem;
+    margin-top: 0;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    color: var(--text-light);
+    margin-bottom: 5px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 1em;
+}
+
+.form-row {
+    display: flex;
+    gap: 15px;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.modal-actions button {
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.modal-actions .cancel-btn {
+    background-color: #e9ecef;
+    color: var(--text-light);
+    border: 1px solid #ced4da;
+}
+
+.modal-actions .cancel-btn:hover {
+    background-color: #dee2e6;
+}
+
+.modal-actions .save-btn {
+    background-color: var(--primary-blue);
+    color: white;
+    border: 1px solid var(--primary-blue);
+}
+
+.modal-actions .save-btn:hover {
+    background-color: var(--primary-dark-blue);
+}
+
+
+/* --- 📱 Responsive Overrides --- */
+
+/* Tablet and Smaller Desktop (Max 992px) */
+@media (max-width: 992px) {
+    .app-header {
+        padding: 15px 25px;
+    }
+
+    .dashboard-content {
+        padding: 0 15px 30px;
+    }
+}
+
+/* Mobile Devices (Max 768px) */
+@media (max-width: 768px) {
+    .app-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .app-header h1 {
+        padding-right: 0;
+    }
+
+    .nav-menu {
+        flex-wrap: wrap;
+        /* Allow nav buttons to wrap */
+    }
+
+    .dashboard-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+
+    .header-actions {
+        flex-direction: column;
+        width: 100%;
+        gap: 10px;
+    }
+
+    .search-filter input[type="text"],
+    .add-product-btn {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .form-row {
+        flex-direction: column;
+        /* Stack form inputs vertically */
+        gap: 0;
+    }
+
+    /* --- Mobile Table Transformation --- */
+    .products-table table,
+    .products-table thead,
+    .products-table tbody,
+    .products-table th,
+    .products-table td,
+    .products-table tr {
+        display: block;
+    }
+
+    .products-table thead {
+        display: none;
+        /* Hide header row */
+    }
+
+    .products-table tr {
+        background-color: var(--card-background);
+        border: 1px solid var(--border-color);
+        margin-bottom: 15px;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    }
+
+    .products-table td {
+        border: none;
+        border-bottom: 1px solid #f0f0f0;
+        position: relative;
+        padding-left: 50%;
+        /* Space for the label */
+        text-align: right !important;
+        /* Align data to the right */
+        min-height: 40px;
+    }
+
+    .products-table td:before {
+        content: attr(data-label);
+        position: absolute;
+        left: 15px;
+        width: 45%;
+        font-weight: bold;
+        color: var(--text-dark);
+        text-align: left;
+    }
+
+    /* Ensure the Actions buttons take full width */
+    .products-table td:last-child {
+        text-align: center !important;
+        padding: 12px 15px;
+        display: flex;
+        justify-content: space-around;
+        gap: 10px;
+        border-bottom: none;
+    }
+
+    .edit-btn,
+    .delete-btn {
+        flex: 1;
+        margin: 0;
+        padding: 10px 0;
+    }
+}
